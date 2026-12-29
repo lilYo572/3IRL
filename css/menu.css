@@ -1,0 +1,270 @@
+/* ═══════════════════════════════════════════
+   MENU CSS v9
+════════════════════════════════════════════ */
+
+#menu {
+  display: flex; width: 100vw; height: 100vh;
+  background: var(--black); position: fixed; inset: 0; overflow: hidden;
+  opacity: 0; transition: opacity 0.4s ease;
+}
+#menu.visible { opacity: 1; }
+
+.scan-line { position: fixed; left: 0; right: 0; height: 2px; background: rgba(255,255,255,0.035); z-index: 50; pointer-events: none; animation: scanMove 7s linear infinite; }
+#noise { position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.038; }
+
+.left { width: 60%; position: relative; overflow: hidden; background: #050505; flex-shrink: 0; }
+.brad-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: opacity 0.05s; }
+#brad-normal { opacity: 1; }
+#brad-broken { opacity: 0; }
+.left-vignette { position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,0.05) 50%, #000 100%); z-index: 10; pointer-events: none; }
+.left-vignette-bottom { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 40%); z-index: 11; pointer-events: none; }
+.rec-badge { position: absolute; top: 16px; left: 18px; z-index: 20; display: flex; align-items: center; gap: 7px; font-size: 10px; color: #888; letter-spacing: 2px; font-family: var(--font-mono); }
+.rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red-glow); animation: blink 1s step-start infinite; flex-shrink: 0; }
+
+.divider { width: 1px; background: rgba(255,255,255,0.1); flex-shrink: 0; z-index: 20; }
+
+.right { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 40px 36px; position: relative; z-index: 20; background: #000; overflow: hidden; padding-bottom: 80px; }
+.game-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 5px; color: #555; text-transform: uppercase; margin-bottom: 6px; }
+.game-title { font-family: var(--font-title); font-size: clamp(22px,3.5vw,34px); font-weight: 700; color: #ffffff; line-height: 1.1; margin-bottom: 2px; }
+.game-irl   { font-family: var(--font-title); font-size: clamp(13px,1.8vw,17px); font-weight: 400; color: #555; margin-bottom: 6px; letter-spacing: 5px; }
+.game-edition { font-family: var(--font-mono); font-size: 10px; color: var(--gold); letter-spacing: 4px; margin-bottom: 48px; animation: blink 3.5s step-start infinite; }
+
+.menu-items { display: flex; flex-direction: column; width: 100%; }
+.menu-item { font-family: var(--font-title); font-size: clamp(15px,2.2vw,20px); font-weight: 700; color: #ffffff; background: transparent; border: none; border-bottom: 0.5px solid rgba(255,255,255,0.07); padding: 13px 0; text-align: left; cursor: pointer; display: flex; flex-direction: column; position: relative; letter-spacing: 2px; width: 100%; transition: padding-left 0.15s; }
+.menu-item:hover { padding-left: 10px; }
+.menu-item:hover .arrow { opacity: 1; }
+.arrow { position: absolute; left: -16px; top: 13px; color: var(--red); font-size: 22px; opacity: 0; transition: opacity 0.15s; line-height: 1; }
+.item-note { font-family: var(--font-mono); font-size: 9px; color: #444; font-weight: 400; letter-spacing: 2px; margin-top: 3px; }
+.menu-item.disabled { color: #2a2a2a !important; cursor: default; pointer-events: none; }
+.menu-item.disabled .item-note { color: #1e1e1e !important; }
+.menu-item.nightmare { color: var(--red); display: none; }
+.menu-item.nightmare .item-note { color: #5a1010; }
+.menu-item.nightmare:hover { color: #ff4040; }
+.menu-item.bonus { color: var(--green); display: none; }
+.menu-item.bonus .item-note { color: #1a4a1a; }
+.menu-item.bonus:hover { color: #44bb44; }
+
+.menu-footer { margin-top: 44px; font-family: var(--font-mono); font-size: 9px; color: #222; letter-spacing: 3px; animation: blink 2s step-start infinite; }
+
+/* Mention dev — visible sur tous les appareils */
+.menu-dev-credit {
+  position: absolute;
+  bottom: 32px; right: 18px;
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 1.2vw, 11px);
+  color: #3a3a3a;
+  letter-spacing: 1px;
+  text-align: right;
+  pointer-events: none;
+  margin-bottom: 0;
+  user-select: none;
+  line-height: 1.6;
+}
+
+/* Modal Nightmare */
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 9000; display: flex; align-items: center; justify-content: center; }
+.modal-box { background: #0d0d0d; border: 0.5px solid rgba(200,30,30,0.4); padding: 40px 44px; max-width: 420px; width: 90%; text-align: center; display: flex; flex-direction: column; gap: 20px; animation: fadeIn 0.2s ease; }
+.modal-title { font-family: var(--font-title); font-size: 28px; font-weight: 700; color: var(--red); letter-spacing: 6px; animation: flicker 4s infinite; }
+.modal-text { font-family: var(--font-mono); font-size: 12px; color: #888; letter-spacing: 2px; line-height: 2; }
+.modal-warning { display: block; margin-top: 10px; color: #bbb; font-size: 11px; }
+.modal-buttons { display: flex; gap: 14px; justify-content: center; margin-top: 8px; }
+.modal-btn { font-family: var(--font-mono); font-size: 11px; letter-spacing: 4px; text-transform: uppercase; padding: 10px 28px; border: 0.5px solid; background: transparent; cursor: pointer; transition: background 0.15s; }
+.modal-btn.confirm { color: var(--red); border-color: rgba(200,30,30,0.5); }
+.modal-btn.confirm:hover { background: rgba(200,30,30,0.12); }
+.modal-btn.cancel { color: #555; border-color: rgba(100,100,100,0.3); }
+.modal-btn.cancel:hover { background: rgba(80,80,80,0.1); color: #aaa; }
+
+/* Responsive menu */
+@media (max-width: 768px) {
+  #menu { flex-direction: column; }
+  .left { width: 100%; height: 40vw; }
+  .divider { width: 100%; height: 1px; }
+  .right { padding: 16px 20px 56px; justify-content: flex-start; }
+  .game-edition { margin-bottom: 20px; }
+  .menu-dev-credit {
+    font-size: 10px;
+    color: #555;
+    bottom: 8px; right: 12px;
+  }
+}
+
+/* ══ MOBILE — écrase tout ce qui précède ══ */
+@media (max-width: 600px) {
+  #menu {
+    flex-direction: column;
+    height: 100dvh;
+  }
+  .left {
+    width: 100%;
+    height: 35vw;
+    flex-shrink: 0;
+  }
+  .divider {
+    width: 100%;
+    height: 1px;
+    flex-shrink: 0;
+  }
+  .right {
+    flex: 1;
+    padding: 14px 20px 50px;
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+  .game-label { font-size: 9px; letter-spacing: 3px; margin-bottom: 3px; }
+  .game-title { font-size: 28px; }
+  .game-irl   { font-size: 13px; margin-bottom: 3px; }
+  .game-edition { font-size: 9px; margin-bottom: 18px; }
+  .menu-item  { font-size: 18px; padding: 10px 0; }
+  .item-note  { font-size: 8px; }
+  .menu-footer { margin-top: 20px; font-size: 8px; }
+  .menu-dev-credit {
+    position: fixed;
+    bottom: 6px; right: 10px;
+    font-size: 8px;
+    color: #555;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 380px) {
+  .game-title { font-size: 22px; }
+  .menu-item  { font-size: 16px; }
+}
+
+/* ── Mama Coco — portrait (centré, taille réduite) ── */
+.mama-img {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  transition: opacity 0.05s;
+}
+
+
+/* ══ Mama Coco — portrait centré ══ */
+.mama-img {
+  position: absolute !important;
+  top: 0 !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  object-position: center top !important;
+}
+
+/* ══ Modes d'affichage ══ */
+body.display-tv .menu-item    { font-size: clamp(20px, 3vw, 28px); }
+body.display-tv .game-title   { font-size: clamp(28px, 5vw, 44px); }
+body.display-tv .item-note    { font-size: 11px; }
+body.display-tv .game-edition { font-size: 12px; }
+body.display-phone .menu-footer { display: none; }
+
+/* ══ MOBILE EXTRA — très petits écrans, no-zoom ══ */
+@media (max-width: 480px) {
+  .right {
+    padding: 10px 14px 44px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .game-title { font-size: clamp(20px,7vw,28px); }
+  .game-irl   { font-size: clamp(10px,3vw,13px); }
+  .menu-item  { font-size: clamp(14px,5vw,18px); padding: 9px 0; }
+  .item-note  { font-size: clamp(7px,2.2vw,9px); }
+  .left { height: 28vw; }
+}
+
+/* Empêcher le zoom sur double-tap sur les boutons */
+button, .menu-item {
+  touch-action: manipulation;
+}
+
+/* ── Bouton Options fixe — ne pas déborder sur mobile ── */
+@media (max-width: 480px) {
+  #btn-options {
+    bottom: 6px !important;
+    right: 8px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* ══ PAYSAGE MOBILE — priorité haute ══ */
+@media (max-height: 500px) and (orientation: landscape) {
+  #menu {
+    flex-direction: row !important;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .left {
+    width: 38% !important;
+    height: 100dvh !important;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .left img, .left canvas, .left video {
+    height: 100% !important;
+    width: 100% !important;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .divider {
+    width: 1px !important;
+    height: 100dvh !important;
+    flex-shrink: 0;
+  }
+  .right {
+    flex: 1;
+    height: 100dvh !important;
+    padding: 10px 16px 40px !important;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .game-label    { font-size: 7px; margin-bottom: 2px; }
+  .game-title    { font-size: clamp(16px, 4vw, 22px); margin-bottom: 1px; }
+  .game-irl      { font-size: clamp(9px, 2vw, 11px); margin-bottom: 2px; }
+  .game-edition  { font-size: 8px; margin-bottom: 10px; }
+  .menu-item     { font-size: clamp(13px, 3.5vw, 16px); padding: 7px 0; }
+  .item-note     { font-size: 7px; }
+  .menu-footer   { margin-top: 10px; font-size: 7px; }
+
+  /* Bouton Options — ne pas déborder */
+  #btn-options {
+    bottom: 6px !important;
+    right: 8px !important;
+    font-size: 10px !important;
+    padding: 6px 0 !important;
+  }
+}
+
+
+/* ── Lien OST SoundCloud — fixe bas gauche ── */
+#ost-link {
+  position: fixed;
+  bottom: 14px;
+  left: 18px;
+  z-index: 8000;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: #333;
+  text-decoration: none;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color .2s;
+}
+#ost-link:hover { color: #ff5500; }
+#ost-link svg { opacity: 0.5; transition: opacity .2s; flex-shrink: 0; }
+#ost-link:hover svg { opacity: 1; }
+@media (max-width: 600px) {
+  #ost-link { font-size: 8px; bottom: 8px; left: 10px; }
+}
